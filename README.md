@@ -1,97 +1,138 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Calculator App (React Native)
 
-# Getting Started
+A simple, clean calculator app built with React Native and TypeScript. This repository contains the mobile app source (Android and iOS) and a small Jest test suite.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Contents
 
-## Step 1: Start Metro
+- `App.tsx` — main entry (TypeScript + React Native)
+- `android/` — Android native project
+- `ios/` — iOS native project and CocoaPods config
+- `__tests__/` — unit tests (Jest)
+- `package.json`, `tsconfig.json`, `jest.config.js` — project tooling
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Quick start (Windows / PowerShell)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Prerequisites:
 
-```sh
-# Using npm
+- Node.js (16+ recommended)
+- Yarn or npm
+- Java JDK and Android Studio (for Android builds)
+- Xcode + CocoaPods (for iOS; macOS only)
+
+Install dependencies:
+
+```powershell
+# using npm
+npm install
+
+# or using Yarn
+yarn install
+```
+
+Start Metro (JS bundler):
+
+```powershell
 npm start
-
-# OR using Yarn
+# or
 yarn start
 ```
 
-## Step 2: Build and run your app
+Run on Android (Windows):
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```powershell
 npm run android
-
-# OR using Yarn
+# or
 yarn android
 ```
 
-### iOS
+Run on iOS (macOS only):
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```powershell
 npm run ios
-
-# OR using Yarn
+# or
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Notes:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- If you are on Windows and want to run on a physical Android device, enable USB debugging on the device and accept the computer's RSA key.
+- For iOS, install CocoaPods after cloning or when native dependencies change: `bundle exec pod install` or `npx pod-install`.
 
-## Step 3: Modify your app
+## Testing
 
-Now that you have successfully run the app, let's make changes!
+Run the Jest tests:
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+```powershell
+npm test
+# or
+yarn test
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+There is a basic test in `__tests__/App.test.tsx` to help you get started.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Development tips
 
-## Congratulations! :tada:
+- Fast Refresh updates the app automatically when you save changes to JS/TS files.
+- To clear Metro cache if you see strange bundling errors:
 
-You've successfully run and modified your React Native App. :partying_face:
+```powershell
+npm start -- --reset-cache
+# or
+yarn start --reset-cache
+```
 
-### Now what?
+- If Android build fails after native dependency changes, run a clean build from Android Studio or:
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+```powershell
+cd android; .\gradlew.bat clean; cd ..
+```
 
-# Troubleshooting
+## Project structure
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+Top-level important files and folders:
 
-# Learn More
+- `App.tsx` — React Native app root (TypeScript)
+- `android/` — Android native project (Gradle)
+- `ios/` — iOS native project (CocoaPods)
+- `__tests__/` — Jest tests
+- `babel.config.js`, `tsconfig.json`, `jest.config.js` — tooling config
 
-To learn more about React Native, take a look at the following resources:
+## Contributing
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Contributions are welcome. If you want to add features or fix bugs:
+
+1. Fork the repository
+2. Create a branch (feature/x or fix/y)
+3. Add or update tests for your changes
+4. Submit a pull request with a clear description
+
+If you want help deciding what to work on, open an issue describing your idea.
+
+## Troubleshooting
+
+- Metro already running on port: stop other packagers or restart with `--port`.
+- Common commands to reset state:
+
+```powershell
+# Remove node_modules and reinstall
+Remove-Item -Recurse -Force node_modules; npm install
+
+# Clear Metro cache
+npm start -- --reset-cache
+```
+
+If you hit platform-specific issues, consult the official React Native docs: https://reactnative.dev/docs/getting-started
+
+## License
+
+This project does not include a license file. Add a `LICENSE` if you want to make the terms explicit.
+
+---
+
+If you'd like, I can also:
+
+- add example screenshots to this README,
+- generate a small `CONTRIBUTING.md` or `LICENSE` file, or
+- add a CI workflow to run tests on push.
+
+Tell me which of those you'd like next.
